@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mortgageport — A4 Client Flyer (Print Preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+  body { background: #EAEDF2; font-family: var(--font-body); padding: 60px 20px; display: flex; justify-content: center; min-height: 100vh; }
+  .flyer-wrap { display: flex; flex-direction: column; align-items: center; gap: 24px; width: min(100%, 860px); }
+  .flyer-label { font-family: var(--font-display); font-weight: 700; color: var(--mp-navy-800); font-size: 14px; letter-spacing: .05em; text-transform: uppercase; text-align:center; }
+
+  /* A4 canvas at 210x297mm scaled: using px 794x1123 (96dpi) */
+  .a4 {
+    width: min(100%, 794px); aspect-ratio: 210 / 297; background: #fff; position: relative; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(10,31,61,0.25); border-radius: 4px; animation: fadeUp .6s ease both;
+  }
+  .a4__header {
+    background: var(--mp-grad-hero); height: 300px; position: relative; padding: 46px 56px;
+    display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+  }
+  .a4__header::before {
+    content:''; position:absolute; width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,148,31,0.35), transparent 70%); top: -160px; right: -120px;
+  }
+  .a4__logo { height: 34px; filter: brightness(0) invert(1); position: relative; z-index: 1; }
+  .a4__header h1 { font-family: var(--font-display); color: #fff; font-size: 34px; max-width: 520px; line-height: 1.2; position: relative; z-index: 1; }
+  .a4__header .tag {
+    display: inline-flex; align-items:center; gap: 8px; align-self: flex-start;
+    background: rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3); color:#fff;
+    padding: 7px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; position: relative; z-index: 1;
+  }
+
+  .a4__body { padding: 40px 56px 0; padding-bottom: 140px; }
+  .a4__lead { font-size: 15px; color: var(--mp-charcoal-700); max-width: 640px; margin-bottom: 30px; }
+
+  .a4__benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+  .a4__benefit { border: 1px solid var(--mp-grey-200); border-radius: 14px; padding: 18px 16px; text-align:left; }
+  .a4__benefit i { color: var(--mp-orange-500); font-size: 20px; margin-bottom: 10px; display:block; }
+  .a4__benefit h4 { font-family: var(--font-display); font-size: 13.5px; color: var(--mp-navy-900); margin-bottom: 4px; }
+  .a4__benefit p { font-size: 11.5px; color: var(--mp-charcoal-700); line-height: 1.4; }
+
+  .a4__steps { display: flex; justify-content: space-between; margin-bottom: 32px; position: relative; }
+  .a4__steps::before { content:''; position:absolute; top: 20px; left: 6%; right: 6%; height: 2px; background: repeating-linear-gradient(90deg, var(--mp-grey-300) 0 8px, transparent 8px 14px); }
+  .a4__step { text-align: center; width: 16%; position: relative; z-index: 1;}
+  .a4__step .dot { width: 40px; height: 40px; border-radius: 50%; background: var(--mp-navy-900); color:#fff; display:flex; align-items:center; justify-content:center; margin: 0 auto 8px; font-size: 15px; }
+  .a4__step span { font-size: 10.5px; font-weight: 600; color: var(--mp-charcoal-800); }
+
+  .a4__quote { background: var(--mp-navy-50); border-left: 4px solid var(--mp-orange-500); padding: 20px 24px; border-radius: 10px; margin-bottom: 30px; }
+  .a4__quote p { font-size: 13.5px; font-style: italic; color: var(--mp-navy-900); }
+  .a4__quote strong { display:block; margin-top: 8px; font-style: normal; font-size: 12px; color: var(--mp-charcoal-700); }
+
+  .a4__cta {
+    background: var(--mp-grad-orange); border-radius: 18px; padding: 26px 32px; display:flex; align-items:center; justify-content:space-between;
+    box-shadow: var(--shadow-orange); margin-bottom: 26px;
+  }
+  .a4__cta h3 { color:#fff; font-family: var(--font-display); font-size: 19px; margin-bottom: 4px; }
+  .a4__cta p { color: rgba(255,255,255,0.9); font-size: 12.5px; }
+  .a4__cta .btn { background:#fff; color: var(--mp-orange-600); padding: 12px 24px; border-radius: 999px; font-family: var(--font-display); font-weight:700; font-size: 13.5px; white-space:nowrap; }
+
+  .a4__footer { background: var(--mp-navy-950); padding: 20px 56px; display:flex; justify-content: space-between; align-items:center; position:absolute; bottom:0; left:0; right:0; gap: 12px; flex-wrap: wrap; }
+  .a4__footer p { color: rgba(255,255,255,0.55); font-size: 10px; }
+  .a4__footer .contacts { display:flex; gap: 22px; flex-wrap: wrap; }
+  .a4__footer .contacts span { color: #fff; font-size: 11px; display:flex; align-items:center; gap:6px; }
+  .a4__footer .contacts i { color: var(--mp-orange-400); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 760px) {
+    body { padding: 24px 12px; }
+    .a4__header { height: 220px; padding: 28px 24px; }
+    .a4__header h1 { font-size: 24px; }
+    .a4__body { padding: 24px 24px 140px; }
+    .a4__benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .a4__steps { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .a4__steps::before { display: none; }
+    .a4__step { width: auto; }
+    .a4__cta { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px 22px; }
+    .a4__footer { padding: 16px 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .a4__header { height: 190px; }
+    .a4__benefits { grid-template-columns: 1fr; }
+    .a4__steps { grid-template-columns: 1fr; }
+    .a4__footer { align-items: flex-start; }
+    .a4__footer .contacts { gap: 10px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="flyer-wrap">
+  <span class="flyer-label">A4 Client Flyer — Print-Ready Concept (210 × 297mm)</span>
+  <div class="a4">
+    <div class="a4__header">
+      <img class="a4__logo" src="images/mortgageport-logo.jpg" alt="Mortgageport logo">
+      <div>
+        <span class="tag"><i class="fa-solid fa-shield-heart"></i> Free · No Obligation</span>
+        <h1 style="margin-top:14px;">Is Your Mortgage Still Working As Hard As You Are?</h1>
+      </div>
+    </div>
+
+    <div class="a4__body">
+      <p class="a4__lead">Book a complimentary Mortgage Health Check with Mortgageport, a member of BC Investment Group. In a short, no-pressure conversation, we'll review your current loan and show you clear options to save money and reach your goals faster.</p>
+
+      <div class="a4__benefits">
+        <div class="a4__benefit"><i class="fa-solid fa-magnifying-glass-chart"></i><h4>Mortgage Review</h4><p>Full review of your current rate & structure.</p></div>
+        <div class="a4__benefit"><i class="fa-solid fa-scale-balanced"></i><h4>Better Options</h4><p>Compared across 30+ lenders on our panel.</p></div>
+        <div class="a4__benefit"><i class="fa-solid fa-sack-dollar"></i><h4>Lower Repayments</h4><p>Practical ways to reduce your repayments.</p></div>
+        <div class="a4__benefit"><i class="fa-solid fa-user-tie"></i><h4>Expert Advice</h4><p>Experienced, licensed lending specialists.</p></div>
+        <div class="a4__benefit"><i class="fa-solid fa-file-shield"></i><h4>No Obligation</h4><p>A relaxed chat, no pressure to switch.</p></div>
+        <div class="a4__benefit"><i class="fa-solid fa-heart-circle-check"></i><h4>Peace Of Mind</h4><p>Walk away with clarity & confidence.</p></div>
+      </div>
+
+      <div class="a4__steps">
+        <div class="a4__step"><div class="dot">1</div><span>Submit<br>Enquiry</span></div>
+        <div class="a4__step"><div class="dot">2</div><span>Review<br>Mortgage</span></div>
+        <div class="a4__step"><div class="dot">3</div><span>Compare<br>Options</span></div>
+        <div class="a4__step"><div class="dot">4</div><span>Recommen-<br>dation</span></div>
+        <div class="a4__step"><div class="dot">5</div><span>Application<br>Support</span></div>
+        <div class="a4__step"><div class="dot">6</div><span>Settlement</span></div>
+      </div>
+
+      <div class="a4__quote">
+        <p>"We had no idea how much our mortgage had fallen behind the market. The health check took 15 minutes and saved us thousands."</p>
+        <strong>— A Mortgageport Client</strong>
+      </div>
+
+      <div class="a4__cta">
+        <div>
+          <h3>Scan To Book Your Free Health Check</h3>
+          <p>Or visit mortgageport.com.au/health-check</p>
+        </div>
+        <span class="btn">Get Started →</span>
+      </div>
+    </div>
+
+    <div class="a4__footer">
+      <p>Mortgageport is a member of BC Investment Group. Australian Credit Licence [ACL Number].</p>
+      <div class="contacts">
+        <span><i class="fa-solid fa-phone"></i> 1300 000 000</span>
+        <span><i class="fa-solid fa-envelope"></i> hello@mortgageport.com.au</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

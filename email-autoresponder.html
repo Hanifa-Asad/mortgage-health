@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mortgageport — Jotform Auto-Responder Email (Preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+  body {
+    background: #EAEDF2; font-family: var(--font-body); padding: 60px 20px; display:flex; flex-direction:column; align-items:center; gap: 20px;
+    min-height: 100vh;
+  }
+  .email-label { font-family: var(--font-display); font-weight:700; color: var(--mp-navy-800); font-size: 14px; letter-spacing: .05em; text-transform: uppercase; text-align:center; }
+  .email-client-bar {
+    width: min(100%, 640px); background: #fff; border-radius: 14px 14px 0 0; padding: 16px 24px; border: 1px solid var(--mp-grey-200); border-bottom:none;
+    display:flex; justify-content:space-between; gap: 8px; font-size: 13px; color: var(--mp-charcoal-700); flex-wrap: wrap;
+  }
+  .email-client-bar strong { color: var(--mp-navy-900); }
+  .email-canvas { width: min(100%, 640px); background: #F3F6FB; border: 1px solid var(--mp-grey-200); border-radius: 0 0 14px 14px; padding: 32px; box-shadow: var(--shadow-lg); }
+
+  .em-card { background:#fff; border-radius: 20px; overflow:hidden; box-shadow: var(--shadow-md); animation: fadeUp .6s ease both; }
+  .em-header { background: var(--mp-grad-hero); padding: 36px 40px; text-align:center; position:relative; overflow:hidden; }
+  .em-header::before { content:''; position:absolute; width:260px;height:260px;border-radius:50%; background:radial-gradient(circle, rgba(245,148,31,.35), transparent 70%); top:-120px; right:-80px; }
+  .em-header img { height: 30px; filter: brightness(0) invert(1); margin: 0 auto 18px; position:relative; z-index:1; }
+  .em-header .icon-circle {
+    width: 64px; height:64px; border-radius:50%; background: rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,.3);
+    display:flex; align-items:center; justify-content:center; margin: 0 auto 16px; position:relative; z-index:1;
+  }
+  .em-header .icon-circle i { color: var(--mp-orange-400); font-size: 26px; }
+  .em-header h1 { color:#fff; font-family: var(--font-display); font-size: 22px; position:relative; z-index:1; }
+  .em-header p { color: rgba(255,255,255,.75); font-size: 13px; margin-top: 6px; position:relative; z-index:1; }
+
+  .em-body { padding: 36px 40px; }
+  .em-body p { font-size: 14.5px; color: var(--mp-charcoal-800); margin-bottom: 16px; }
+  .em-body .greeting { font-family: var(--font-display); font-weight:700; font-size: 17px; color: var(--mp-navy-900); }
+
+  .em-steps { background: var(--mp-navy-50); border-radius: 14px; padding: 22px 24px; margin: 22px 0; }
+  .em-steps h3 { font-family: var(--font-display); font-size: 14.5px; color: var(--mp-navy-900); margin-bottom: 14px; display:flex; align-items:center; gap:8px; }
+  .em-steps h3 i { color: var(--mp-orange-500); }
+  .em-step-row { display:flex; align-items:flex-start; gap: 12px; margin-bottom: 12px; }
+  .em-step-row:last-child { margin-bottom:0; }
+  .em-step-num { width: 24px; height:24px; border-radius:50%; background: var(--mp-navy-900); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+  .em-step-row span { font-size: 13.5px; color: var(--mp-charcoal-800); }
+
+  .em-cta-wrap { text-align:center; margin: 28px 0; }
+  .em-cta {
+    display:inline-flex; align-items:center; gap:10px; background: var(--mp-grad-orange); color:#fff;
+    padding: 15px 34px; border-radius: 999px; font-family: var(--font-display); font-weight:700; font-size:14.5px;
+    box-shadow: var(--shadow-orange);
+  }
+
+  .em-trust { display:flex; justify-content:center; gap: 22px; padding-top: 8px; border-top: 1px solid var(--mp-grey-200); margin-top: 10px; }
+  .em-trust span { font-size: 11.5px; color: var(--mp-charcoal-700); display:flex; align-items:center; gap:6px; }
+  .em-trust i { color: var(--mp-orange-500); }
+
+  .em-footer { background: var(--mp-navy-950); padding: 24px 40px; text-align:center; }
+  .em-footer img { height: 22px; filter: brightness(0) invert(1); opacity:.85; margin-bottom:10px; }
+  .em-footer p { color: rgba(255,255,255,.45); font-size: 11px; margin-bottom: 4px; }
+  .em-footer a { color: rgba(255,255,255,.6); font-size: 11px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 24px 12px; }
+    .email-client-bar, .email-canvas { padding: 16px; border-radius: 12px; }
+    .email-client-bar { flex-direction: column; }
+    .em-header { padding: 28px 20px; }
+    .em-body { padding: 24px 20px; }
+    .em-steps { padding: 18px; }
+    .em-trust { justify-content: flex-start; gap: 12px 16px; }
+    .em-footer { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+  <span class="email-label">Jotform Auto-Responder — Email Design Concept</span>
+
+  <div class="email-client-bar">
+    <span>From: <strong>Mortgageport</strong> &lt;hello@mortgageport.com.au&gt;</span>
+    <span>Subject: <strong>We've received your Mortgage Health Check request ✅</strong></span>
+  </div>
+
+  <div class="email-canvas">
+    <div class="em-card">
+      <div class="em-header">
+        <img src="images/mortgageport-logo.jpg" alt="Mortgageport">
+        <div class="icon-circle"><i class="fa-solid fa-circle-check"></i></div>
+        <h1>Thanks, {{First Name}} — We've Got It!</h1>
+        <p>Your Mortgage Health Check request has been received</p>
+      </div>
+
+      <div class="em-body">
+        <p class="greeting">Hi {{First Name}},</p>
+        <p>Thank you for booking your <strong>free Mortgage Health Check</strong> with Mortgageport, a member of BC Investment Group. We're genuinely excited to help you understand your mortgage and uncover options that could save you money and stress.</p>
+        <p>A dedicated lending specialist will personally review your details and reach out within <strong>one business day</strong> — no pressure, no obligation, just clear and honest advice.</p>
+
+        <div class="em-steps">
+          <h3><i class="fa-solid fa-route"></i> What Happens Next</h3>
+          <div class="em-step-row"><div class="em-step-num">1</div><span>Our specialist reviews your enquiry details.</span></div>
+          <div class="em-step-row"><div class="em-step-num">2</div><span>We'll call or email to arrange a short, relaxed conversation.</span></div>
+          <div class="em-step-row"><div class="em-step-num">3</div><span>You'll receive clear, personalised recommendations — with zero obligation.</span></div>
+        </div>
+
+        <p>In the meantime, if you have any questions at all, simply reply to this email or call us directly — we're always happy to help.</p>
+
+        <div class="em-cta-wrap">
+          <a href="#" class="em-cta"><i class="fa-solid fa-phone"></i> Call Us On 1300 000 000</a>
+        </div>
+
+        <div class="em-trust">
+          <span><i class="fa-solid fa-lock"></i> Secure & Confidential</span>
+          <span><i class="fa-solid fa-award"></i> ACL Accredited</span>
+          <span><i class="fa-solid fa-building-columns"></i> BC Investment Group</span>
+        </div>
+      </div>
+
+      <div class="em-footer">
+        <img src="images/mortgageport-logo.jpg" alt="Mortgageport">
+        <p>Mortgageport is a member of BC Investment Group. Australian Credit Licence [ACL Number].</p>
+        <p><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Unsubscribe</a></p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+/* =========================================================
+   MORTGAGEPORT — MORTGAGE HEALTH CHECK
+   Global Design Tokens / Design System Foundation
+   ========================================================= */
+:root {
+  /* ---- Brand Colors (extracted & refined from official logo) ---- */
+  --mp-navy-950: #061225;
+  --mp-navy-900: #0A1F3D;
+  --mp-navy-800: #0E2A52;
+  --mp-navy-700: #123a6b;
+  --mp-navy-600: #17488a;
+  --mp-navy-500: #1c5aad;
+  --mp-navy-100: #E7EDF6;
+  --mp-navy-50:  #F3F6FB;
+
+  --mp-orange-700: #C9720E;
+  --mp-orange-600: #E48412;
+  --mp-orange-500: #F5941F;   /* primary action orange, close to logo */
+  --mp-orange-400: #FFA53D;
+  --mp-orange-100: #FFE9CF;
+  --mp-orange-50:  #FFF5E9;
+
+  --mp-white: #FFFFFF;
+  --mp-grey-50: #F7F8FA;
+  --mp-grey-100: #EEF1F5;
+  --mp-grey-200: #E3E7EE;
+  --mp-grey-300: #C9D1DC;
+  --mp-grey-400: #9AA6B7;
+  --mp-charcoal-700: #3C4657;
+  --mp-charcoal-800: #262E3B;
+  --mp-charcoal-900: #171C26;
+
+  /* ---- Gradients ---- */
+  --mp-grad-hero: linear-gradient(135deg, #0A1F3D 0%, #123A6B 46%, #17488A 100%);
+  --mp-grad-orange: linear-gradient(135deg, #F5941F 0%, #E48412 100%);
+  --mp-grad-navy-soft: linear-gradient(180deg, #F3F6FB 0%, #FFFFFF 100%);
+  --mp-grad-glass: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 100%);
+
+  /* ---- Typography ---- */
+  --font-display: 'Sora', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+
+  /* ---- Shadows (luxury elevation system) ---- */
+  --shadow-sm: 0 2px 8px rgba(10, 31, 61, 0.06);
+  --shadow-md: 0 8px 24px rgba(10, 31, 61, 0.09);
+  --shadow-lg: 0 20px 48px rgba(10, 31, 61, 0.14);
+  --shadow-xl: 0 32px 80px rgba(10, 31, 61, 0.20);
+  --shadow-orange: 0 14px 32px rgba(245, 148, 31, 0.35);
+  --shadow-navy-glow: 0 24px 64px rgba(18, 58, 107, 0.35);
+
+  /* ---- Radii ---- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---- Spacing scale ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+}
